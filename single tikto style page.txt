@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feed</title>
+<style>
+  :root{
+    --icon-size: 27px;
+    --icon-gap: 26px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;background:#000;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;}
+  body{display:flex;justify-content:center;align-items:center;overflow:hidden;}
+
+  .phone{
+    position:relative;
+    width:100%;
+    max-width:430px;
+    height:100vh;
+    background:#000;
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .phone::-webkit-scrollbar{display:none;}
+
+  .post{
+    position:relative;
+    width:100%;
+    height:100vh;
+    scroll-snap-align:start;
+    background-size:cover;
+    background-position:center;
+    background-color:#111; /* shows while image loads */
+  }
+
+  /* subtle gradient so icons stay readable on any image */
+  .post::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%);
+    pointer-events:none;
+  }
+
+  .actions{
+    position:absolute;
+    right:14px;
+    bottom:90px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:var(--icon-gap);
+    z-index:2;
+  }
+
+  .action-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    width:var(--icon-size);
+    height:var(--icon-size);
+    color:#fff;
+    filter:drop-shadow(0 1px 3px rgba(0,0,0,0.6));
+    transition:transform 0.15s ease;
+    padding:0;
+  }
+
+  .action-btn svg{width:100%;height:100%;display:block;}
+  .action-btn:active{transform:scale(0.8);}
+
+  .action-btn.liked{color:#fe2c55;}
+  .action-btn.liked svg{fill:#fe2c55;}
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+
+  <section class="post">
+    <div class="actions">
+      <button class="action-btn like-btn" aria-label="Like">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.1 8.64l-.1.1-.11-.1C10.14 6.6 7.1 6.6 5.27 8.64c-1.95 2.06-1.84 5.4.3 7.4l5.96 5.62a1 1 0 0 0 1.34 0l5.96-5.62c2.14-2 2.25-5.34.3-7.4-1.83-2.04-4.87-2.04-6.93 0z"/></svg>
+      </button>
+      <button class="action-btn comment-btn" aria-label="Comment">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </button>
+      <button class="action-btn share-btn" aria-label="Share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+      <button class="action-btn download-btn" aria-label="Download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="post">
+    <div class="actions">
+      <button class="action-btn like-btn" aria-label="Like">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.1 8.64l-.1.1-.11-.1C10.14 6.6 7.1 6.6 5.27 8.64c-1.95 2.06-1.84 5.4.3 7.4l5.96 5.62a1 1 0 0 0 1.34 0l5.96-5.62c2.14-2 2.25-5.34.3-7.4-1.83-2.04-4.87-2.04-6.93 0z"/></svg>
+      </button>
+      <button class="action-btn comment-btn" aria-label="Comment">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </button>
+      <button class="action-btn share-btn" aria-label="Share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+      <button class="action-btn download-btn" aria-label="Download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="post">
+    <div class="actions">
+      <button class="action-btn like-btn" aria-label="Like">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.1 8.64l-.1.1-.11-.1C10.14 6.6 7.1 6.6 5.27 8.64c-1.95 2.06-1.84 5.4.3 7.4l5.96 5.62a1 1 0 0 0 1.34 0l5.96-5.62c2.14-2 2.25-5.34.3-7.4-1.83-2.04-4.87-2.04-6.93 0z"/></svg>
+      </button>
+      <button class="action-btn comment-btn" aria-label="Comment">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </button>
+      <button class="action-btn share-btn" aria-label="Share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+      <button class="action-btn download-btn" aria-label="Download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // ===== PASTE YOUR OWN 10 IMAGE URLS HERE =====
+  // On every page load, 3 random images from this list are picked
+  // (one per post, no repeats) and shown as the background.
+  const imagePool = [
+    "IMAGE_URL_1",
+    "IMAGE_URL_2",
+    "IMAGE_URL_3",
+    "IMAGE_URL_4",
+    "IMAGE_URL_5",
+    "IMAGE_URL_6",
+    "IMAGE_URL_7",
+    "IMAGE_URL_8",
+    "IMAGE_URL_9",
+    "IMAGE_URL_10"
+  ];
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+
+  const posts = document.querySelectorAll('.post');
+  const picks = shuffle(imagePool).slice(0, posts.length);
+
+  posts.forEach((post, i) => {
+    const url = picks[i];
+    post.style.backgroundImage = `url('${url}')`;
+    post.dataset.img = url;
+  });
+
+  // Like toggle
+  document.querySelectorAll('.like-btn').forEach(btn => {
+    btn.addEventListener('click', () => btn.classList.toggle('liked'));
+  });
+
+  // Share
+  document.querySelectorAll('.share-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const url = btn.closest('.post').dataset.img;
+      if(navigator.share){
+        try{ await navigator.share({ url }); }catch(e){}
+      } else {
+        navigator.clipboard.writeText(url);
+      }
+    });
+  });
+
+  // Download current post's image
+  document.querySelectorAll('.download-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const url = btn.closest('.post').dataset.img;
+      try{
+        const res = await fetch(url, {mode:'cors'});
+        const blob = await res.blob();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'image.jpg';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }catch(e){
+        window.open(url, '_blank');
+      }
+    });
+  });
+</script>
+</body>
+</html>
